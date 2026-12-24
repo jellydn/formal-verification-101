@@ -34,7 +34,7 @@ Then open **OPDS Browser** and download the book.
 
 ## Build it yourself
 
-You need [pandoc](https://pandoc.org) and [Typst](https://typst.app). [EPUBCheck](https://github.com/w3c/epubcheck) is optional.
+You need Python 3.9 or later, [pandoc](https://pandoc.org), and [Typst](https://typst.app). [EPUBCheck](https://github.com/w3c/epubcheck) is optional.
 
 ```sh
 ./scripts/build-book.sh     # writes dist/formal-verification-101.epub and .pdf

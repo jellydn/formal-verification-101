@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build the notes as an EPUB (Kindle, Xteink X4) and a PDF (desktop, print).
-# Needs pandoc and typst; runs epubcheck when it is installed.
+# Needs Python 3.9+, pandoc, and typst; runs epubcheck when it is installed.
 # Output: dist/formal-verification-101.{epub,pdf}
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,7 +16,8 @@ mkdir -p "$BUILD" "$OUT"
 # prepare.py prints the pages in book order. pandoc reads them from $BUILD,
 # so that --file-scope sees the same paths that the rewritten links use.
 pages=()
-while IFS= read -r page; do pages+=("$page"); done < <(python3 scripts/book/prepare.py "$BUILD")
+python3 scripts/book/prepare.py "$BUILD" > "$BUILD/pages.txt"
+while IFS= read -r page; do pages+=("$page"); done < "$BUILD/pages.txt"
 
 typst compile --input version="$VERSION" scripts/book/cover.typ "$BUILD/cover.png" --ppi 150
 
@@ -56,6 +57,8 @@ fi
 # CrossPoint stops on a redirect, such as a GitHub release download.
 SITE_URL="$(sed -n 's#^site_url: *\(.*\)/$#\1#p' mkdocs.yml)"
 UPDATED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+# A tag can hold "&" or "<", which are not valid as XML text.
+VERSION_XML="$(python3 -c 'import sys, html; print(html.escape(sys.argv[1]))' "$VERSION")"
 cat > "$OUT/opds.xml" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/">
@@ -67,7 +70,7 @@ cat > "$OUT/opds.xml" <<EOF
   <link rel="start" href="$SITE_URL/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <entry>
     <id>urn:formal-verification-101</id>
-    <title>Formal Verification 101 ($VERSION)</title>
+    <title>Formal Verification 101 ($VERSION_XML)</title>
     <author><name>Dung Duc Huynh (Kaka)</name></author>
     <updated>$UPDATED</updated>
     <dc:language>en</dc:language>

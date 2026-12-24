@@ -18,7 +18,7 @@ Open an [issue](https://github.com/jellydn/formal-verification-101/issues). Incl
 
    ```sh
    ./scripts/build-docs.sh      # strict site build (pip install -r requirements-docs.txt)
-   ./scripts/build-book.sh      # EPUB and PDF (needs pandoc and typst; epubcheck is optional)
+   ./scripts/build-book.sh      # EPUB and PDF (needs Python 3.9+, pandoc, and typst; epubcheck is optional)
    ```
 
    For an example, run its commands from the README. Every example must show that its check can fail.
