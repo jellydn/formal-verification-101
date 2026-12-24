@@ -6,7 +6,17 @@ let writes = 0;
 let doneA = false;
 let doneB = false;
 
-export const updateA = () => { if (doneA) return; version += 1; writes += 1; doneA = true; };
-export const updateB = () => { if (doneB) return; version += 1; writes += 1; doneB = true; };
+export const updateA = () => {
+	if (doneA) return;
+	version += 1;
+	writes += 1;
+	doneA = true;
+};
+export const updateB = () => {
+	if (doneB) return;
+	version += 1;
+	writes += 1;
+	doneB = true;
+};
 
 export const neverBothDone = () => !(doneA && doneB);
