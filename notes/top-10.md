@@ -4,6 +4,8 @@
 
 The table gives the type, length, and level of each item. The list is a learning path. Items 1 to 2 explain the idea. Items 3 to 4 show the tools find real bugs. Items 5 to 10 show you how to use them on your own code. All 10 are free. I checked each link on 2026-12-24.
 
+Short on time? Read [Formal verification in 5 minutes](101.md) first.
+
 | # | Resource | Type | Length | Level |
 | --- | --- | --- | --- | --- |
 | 1 | [Why Don't People Use Formal Methods?](https://www.hillelwayne.com/post/why-dont-people-use-formal-methods/) | article | 30 min | beginner |
