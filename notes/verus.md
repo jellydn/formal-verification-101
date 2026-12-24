@@ -59,7 +59,7 @@ I used [PDD Kit](pdd-kit.md) on two Rust projects. The agent wrote plans, two re
 | Proves the real code in place, not a copy | Only a subset of Rust; iterators and some std APIs are refused |
 | Z3 does most of the work | Proofs can be slow or fragile when Z3 times out |
 | Runs on macOS and Linux | Its pinned Rust version can differ from your build |
-| Easy to put in CI | Every assumption becomes a `// TRUSTED:` comment to review |
+| Easy to put in CI | `cargo verus verify` accepts unverified assumptions (`assume`, `external_body`); only a separate gate, such as the PDD Kit trust gate, forces a `// TRUSTED:` comment on each one |
 
 ## When to use it
 

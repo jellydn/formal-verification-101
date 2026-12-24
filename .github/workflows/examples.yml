@@ -16,6 +16,8 @@ jobs:
         working-directory: examples/tla-ts
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,18 +33,24 @@ jobs:
         working-directory: examples/proptest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - name: Tests pass on the fixed code
         run: cargo test
       # Build first, so a compile error cannot pass as "the tests failed".
       - name: Buggy code compiles
         run: cargo test --features bug --no-run
-      - name: Tests fail on the buggy code
+      # Check each expected failure on its own, so that one caught bug
+      # cannot hide that the test for the other bug stopped working.
+      - name: Each test fails on the buggy code
         run: |
-          if cargo test --features bug; then
-            echo "The tests did not catch the bugs." >&2
-            exit 1
-          fi
+          for t in short_label_is_a_short_prefix unknown_is_never_severe escalate_never_returns_unknown_over_a_real_level; do
+            if cargo test --features bug --test properties "$t" -- --exact; then
+              echo "$t did not catch its bug." >&2
+              exit 1
+            fi
+          done
 
   lean:
     runs-on: ubuntu-latest
@@ -51,9 +59,19 @@ jobs:
         working-directory: examples/lean
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Pin the installer to a release and check its hash, so an upstream
+      # change cannot alter the runner without a change in this repo.
       - name: Install elan
+        env:
+          ELAN_INIT_URL: https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh
+          ELAN_INIT_SHA256: a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl -sSfL "$ELAN_INIT_URL" -o elan-init.sh
+          echo "$ELAN_INIT_SHA256  elan-init.sh" | sha256sum -c -
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Proofs pass
         run: lake build
