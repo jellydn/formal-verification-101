@@ -2,3 +2,5 @@
 /.amp/in/
 /.docs/
 /site/
+/build/
+/dist/
