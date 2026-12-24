@@ -1,0 +1,12 @@
+[package]
+name = "proptest-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+# Turn on the original bugs. The property tests must then fail.
+bug = []
+
+[dev-dependencies]
+proptest = "1"
