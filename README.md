@@ -2,13 +2,16 @@
 
 Learning in public: what I learned from each formal verification tool I tried on my own projects.
 
+**New to formal verification? Start with the [Top 10 articles and videos](notes/top-10.md).**
+
 Each note says what the tool is, how I used it, what failed, the trade-offs, when to use it, and the alternatives. The notes use real results from real code. Small examples in [`examples/`](https://github.com/jellydn/formal-verification-101/tree/main/examples) run in CI.
 
 ## Start here
 
-1. [Basics: spec, model checking, theorem proving](notes/00-basics.md)
-2. [Comparison table](notes/comparison.md)
-3. [Resources](notes/resources.md)
+1. [Top 10: articles and videos for newcomers](notes/top-10.md)
+2. [Basics: spec, model checking, theorem proving](notes/00-basics.md)
+3. [Comparison table](notes/comparison.md)
+4. [Resources](notes/resources.md)
 
 ## Tool index
 
