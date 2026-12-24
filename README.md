@@ -2,7 +2,7 @@
 
 Learning in public: what I learned from each formal verification tool I tried on my own projects.
 
-Each note says what the tool is, how I used it, what failed, the trade-offs, when to use it, and the alternatives. The notes use real results from real code. Small examples in [`examples/`](examples) run in CI.
+Each note says what the tool is, how I used it, what failed, the trade-offs, when to use it, and the alternatives. The notes use real results from real code. Small examples in [`examples/`](https://github.com/jellydn/formal-verification-101/tree/main/examples) run in CI.
 
 ## Start here
 
@@ -14,11 +14,11 @@ Each note says what the tool is, how I used it, what failed, the trade-offs, whe
 
 | Tool | Kind | Language | Status | Example |
 | --- | --- | --- | --- | --- |
-| [proptest](notes/proptest.md) | property tests | Rust | tried, found 3 bugs | [examples/proptest](examples/proptest) |
-| [TLA-ts](notes/tla-ts.md) | model checking | TypeScript | tried, found 3 bugs | [examples/tla-ts](examples/tla-ts) |
+| [proptest](notes/proptest.md) | property tests | Rust | tried, found 3 bugs | [examples/proptest](https://github.com/jellydn/formal-verification-101/tree/main/examples/proptest) |
+| [TLA-ts](notes/tla-ts.md) | model checking | TypeScript | tried, found 3 bugs | [examples/tla-ts](https://github.com/jellydn/formal-verification-101/tree/main/examples/tla-ts) |
 | [Kani](notes/kani.md) | bounded model checking | Rust | tried, no run finished | none |
 | [Anneal](notes/anneal.md) | proof (Lean 4) | Rust | tried, 4 claims proved | see Lean example |
-| [Lean 4](notes/lean.md) | proof assistant | Lean | tried | [examples/lean](examples/lean) |
+| [Lean 4](notes/lean.md) | proof assistant | Lean | tried | [examples/lean](https://github.com/jellydn/formal-verification-101/tree/main/examples/lean) |
 | [Verus](notes/verus.md) | proof (Z3) | Rust | tried, 6 functions proved | none yet |
 | [LemmaScript](notes/lemmascript.md) | proof (Lean) | TypeScript | tried, draft | none |
 | [Pulse / palcs](notes/pulse.md) | proof (F\*) | C# | feasibility check | none |
@@ -26,7 +26,7 @@ Each note says what the tool is, how I used it, what failed, the trade-offs, whe
 
 ## Progress log
 
-Dated entries are in [`log/`](log).
+Dated entries are in the `log/` folder.
 
 | Date | Entry |
 | --- | --- |
@@ -38,18 +38,20 @@ Dated entries are in [`log/`](log).
 
 ## Run the examples
 
+Run each command from the repository root.
+
 ```sh
 # TLA-ts (Node.js 20 or later)
-cd examples/tla-ts && npm ci && npm run check
+(cd examples/tla-ts && npm ci && npm run check)
 
-# proptest (Rust stable)
-cd examples/proptest && cargo test && ! cargo test --features bug
+# proptest (Rust stable): the tests pass, then the buggy code fails them
+(cd examples/proptest && cargo test && cargo test --features bug --no-run && ! cargo test --features bug)
 
 # Lean 4 (elan)
-cd examples/lean && lake build
+(cd examples/lean && lake build)
 ```
 
-CI runs the same commands on each push and pull request. See [`.github/workflows/examples.yml`](.github/workflows/examples.yml).
+CI runs these checks on each pull request and on each push to `main`. It also checks each expected failure on its own. See [`.github/workflows/examples.yml`](https://github.com/jellydn/formal-verification-101/blob/main/.github/workflows/examples.yml).
 
 ## Add a note
 
@@ -66,3 +68,13 @@ CI runs the same commands on each push and pull request. See [`.github/workflows
 ## Back up
 
 Everything is plain Markdown and source code in Git. `git clone` is a full backup.
+
+## Website
+
+The notes are published at https://jellydn.github.io/formal-verification-101/ from `main`. Build the site locally:
+
+```sh
+pip install -r requirements-docs.txt
+./scripts/build-docs.sh     # strict build; writes site/
+mkdocs serve                # preview; run the script again after you edit a note
+```

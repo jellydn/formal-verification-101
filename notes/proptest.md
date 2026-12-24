@@ -5,7 +5,7 @@
 - **Status:** tried
 - **Version I used:** `proptest` 1.x
 - **Date:** 2026-12-11
-- **Example in this repo:** [`examples/proptest`](../examples/proptest)
+- **Example in this repo:** [`examples/proptest`](https://github.com/jellydn/formal-verification-101/tree/main/examples/proptest)
 
 ## What it is
 

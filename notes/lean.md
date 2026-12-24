@@ -5,7 +5,7 @@
 - **Status:** tried (as the checker under Anneal and LemmaScript, and in the example here)
 - **Version I used:** Lean 4.34.0 (LemmaScript), 4.37.1 (example)
 - **Date:** 2026-12-24
-- **Example in this repo:** [`examples/lean`](../examples/lean)
+- **Example in this repo:** [`examples/lean`](https://github.com/jellydn/formal-verification-101/tree/main/examples/lean)
 
 ## What it is
 

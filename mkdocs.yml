@@ -1,0 +1,40 @@
+site_name: Formal Verification 101
+site_description: Learning in public about formal verification tools.
+site_url: https://jellydn.github.io/formal-verification-101/
+repo_url: https://github.com/jellydn/formal-verification-101
+edit_uri: edit/main/
+# The notes live at the repo root so that they read well on GitHub.
+# scripts/build-docs.sh copies them into docs_dir before the build.
+docs_dir: .docs
+strict: true
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - search.highlight
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences
+nav:
+  - Home: index.md
+  - Basics: notes/00-basics.md
+  - Comparison: notes/comparison.md
+  - Tools:
+      - proptest: notes/proptest.md
+      - TLA-ts: notes/tla-ts.md
+      - Kani: notes/kani.md
+      - Anneal: notes/anneal.md
+      - Lean 4: notes/lean.md
+      - Verus: notes/verus.md
+      - LemmaScript: notes/lemmascript.md
+      - Pulse (palcs): notes/pulse.md
+      - PDD Kit: notes/pdd-kit.md
+  - Log:
+      - 2026-12-10 Quality gates and Anneal: log/2026-12-10-quality-gates-and-anneal.md
+      - 2026-12-11 proptest and Kani: log/2026-12-11-proptest-and-kani.md
+      - 2026-12-19 TLA-ts: log/2026-12-19-tla-ts.md
+      - 2026-12-22 PDD Kit: log/2026-12-22-pdd-kit.md
+      - 2026-12-24 Repo set up: log/2026-12-24-repo-setup.md
+  - Resources: notes/resources.md
+  - Note template: notes/_template.md
