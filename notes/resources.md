@@ -2,6 +2,8 @@
 
 Talks, posts, and tools I used or plan to use.
 
+New here? Start with the [Top 10](top-10.md). It puts the best articles and videos in a learning order.
+
 ## Talks
 
 - **"All Code Is Slop (Except Mine)", Lauren Tan:** https://www.youtube.com/watch?v=O_zcc6Xl12g. How a team used architecture checks, lint, runtime checks, and formal verification with TLA+ and Lean to ship many agent PRs. The formal verification part starts at 10:50.
