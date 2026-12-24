@@ -31,7 +31,7 @@ pdd-kit tool verus mutate  # spec mutation
 
 ## How I tried it
 
-1. "Verify <module>, plan only." The `pdd-plan` skill writes a plan and research notes. Two reviewers check the spec.
+1. "Verify `<module>`, plan only." The `pdd-plan` skill writes a plan and research notes. Two reviewers check the spec.
 2. When the plan says `Status: ready to prove`: "Prove the plan." The `pdd-prove` skill proves the code, and two adversary agents try to break it.
 3. Add the proof check to CI.
 
