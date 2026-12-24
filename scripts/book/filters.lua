@@ -37,28 +37,19 @@ function Table(tbl)
   return blocks
 end
 
-local function is_remote_image(inline)
-  return inline.t == "Image" and inline.src:match("^https?://") ~= nil
-end
-
 -- Remote images are README badges (SVG from shields.io). They need the
 -- network, and SVG stops Send to Kindle from reflowing the book.
 function Image(image)
-  if is_remote_image(image) then
+  if image.src:match("^https?://") then
     return {}
   end
 end
 
 -- The X4 cannot open links, so show where an external link goes.
--- A badge link is empty after Image ran on its contents.
 function Link(link)
+  -- A badge link is empty here: pandoc runs Image on its contents first.
   if #link.content == 0 then
     return {}
-  end
-  for _, inline in ipairs(link.content) do
-    if is_remote_image(inline) then
-      return {}
-    end
   end
   local host = link.target:match("^https?://([^/]+)")
   if not host or pandoc.utils.stringify(link.content):match("^https?://") then

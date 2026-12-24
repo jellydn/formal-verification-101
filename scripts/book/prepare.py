@@ -19,8 +19,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO_URL = "https://github.com/jellydn/formal-verification-101/blob/main/"
-SITE_URL = "https://jellydn.github.io/formal-verification-101/"
+MKDOCS = (ROOT / "mkdocs.yml").read_text()
+
+
+def setting(name):
+    return re.search(rf"^{name}:\s*(\S+)", MKDOCS, re.M).group(1).rstrip("/")
+
+
+SITE_URL = setting("site_url") + "/"
+REPO_URL = setting("repo_url") + "/blob/main/"
 EXCLUDE = {"notes/_template.md", "notes/download.md"}
 
 NAV_ENTRY = re.compile(r"^\s*-\s+.*?:\s+(\S+\.md)\s*$")
@@ -30,7 +37,7 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 
 def nav_pages():
     pages = []
-    for line in (ROOT / "mkdocs.yml").read_text().splitlines():
+    for line in MKDOCS.splitlines():
         match = NAV_ENTRY.match(line)
         if match:
             pages.append(match.group(1))
