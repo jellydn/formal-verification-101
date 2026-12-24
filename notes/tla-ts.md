@@ -5,7 +5,7 @@
 - **Status:** tried
 - **Version I used:** `tla` 0.0.22 (trial), 0.0.24 (example)
 - **Date:** 2026-12-19
-- **Example in this repo:** [`examples/tla-ts`](../examples/tla-ts)
+- **Example in this repo:** [`examples/tla-ts`](https://github.com/jellydn/formal-verification-101/tree/main/examples/tla-ts)
 
 ## What it is
 
@@ -19,7 +19,7 @@ It reads your file like this:
 - Each exported function with no parameters that returns a boolean is an invariant.
 - JSDoc tags make temporal properties: `@always` (gets the state before the step), `@eventually`, `@leadsTo`, `@fair`.
 
-Types are small so that the search ends: `number` is -3 to 3, `string` is `""`, `"a"`, `"b"`, and arrays have at most 3 items.
+The checker makes input values from small default domains: `number` is -3 to 3, `string` is `""`, `"a"`, `"b"`, and arrays have at most 3 items. These domains apply to action parameters and to `let` variables without a start value. **They do not limit the values that actions make.** An action that does `n += 1` with a guard at 4 reaches `n = 4`, and one with no guard makes new states with no end. Put a guard on each action that grows state.
 
 ```sh
 npm install tla

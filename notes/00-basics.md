@@ -27,7 +27,8 @@ From cheap and weak to expensive and strong:
 | Mutation tests | Your tests fail when the code changes | Stryker, cargo-mutants |
 | Model checking | Every reachable state of a small model is checked | TLA-ts, TLC |
 | Bounded model checking | Every path up to a bound is checked in real code | Kani |
-| Deductive proof | The code matches the spec for every input | Verus, Lean, Anneal, Pulse |
+| Deductive proof of code | The code matches the spec for every input | Verus, Anneal, Pulse, LemmaScript |
+| Deductive proof of a model | A model you wrote matches the spec for every input; it says nothing about other code | Lean (alone) |
 
 ## Model checking
 
@@ -38,7 +39,7 @@ A model checker explores every reachable state of a model and checks each invari
 - It checks a **model**, not your code. The model must copy the real code faithfully.
 - A pass can be **vacuous**: the checker never reached the interesting states. Add a probe invariant that must fail to prove that the checker reaches them.
 
-See [TLA-ts](tla-ts.md) and the [example](../examples/tla-ts).
+See [TLA-ts](tla-ts.md) and the [example](https://github.com/jellydn/formal-verification-101/tree/main/examples/tla-ts).
 
 ## Theorem proving
 
@@ -49,7 +50,9 @@ A theorem prover checks a proof that the code matches the spec for **all** input
 - A failed proof does not always mean a bug. It can mean that the proof is not finished, or that the spec is too strong.
 - The tool does not search for bugs. A bug shows up as a proof that you cannot finish.
 
-See [Lean](lean.md), [Verus](verus.md), [Anneal](anneal.md), and the [Lean example](../examples/lean).
+**A proof covers only the code that the tool reads.** The [Lean example] in this repo proves a rule written again in Lean. It does not prove the Rust code that the rule came from. To connect a proof to production code, you need a checked link: a tool that reads the real code (Verus, Anneal, LemmaScript), or a test that compares the model with the code on many inputs.
+
+See [Lean](lean.md), [Verus](verus.md), [Anneal](anneal.md), and the [Lean example](https://github.com/jellydn/formal-verification-101/tree/main/examples/lean).
 
 ## Trust boundary
 
