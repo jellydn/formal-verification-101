@@ -5,7 +5,7 @@
 - **Status:** tried
 - **Version I used:** `cargo-anneal` 0.2.0-alpha (source build, commit `4404d86`)
 - **Date:** 2026-12-10
-- **Example in this repo:** none (it needs Linux and a large toolchain). The same rule is proved in plain Lean in [`examples/lean`](../examples/lean).
+- **Example in this repo:** none (it needs Linux and a large toolchain). The same rule is proved in plain Lean in [`examples/lean`](https://github.com/jellydn/formal-verification-101/tree/main/examples/lean).
 
 ## What it is
 

@@ -13,4 +13,4 @@
 
 - Add a small Verus example when its setup is quick enough for CI.
 - Try Bombadil for UI properties and Stryker for mutation testing.
-- Maybe publish the notes with GitHub Pages.
+- Publish the notes with GitHub Pages (done in the same pull request).
