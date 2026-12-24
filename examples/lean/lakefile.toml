@@ -1,0 +1,5 @@
+name = "level_proof"
+defaultTargets = ["LevelProof"]
+
+[[lean_lib]]
+name = "LevelProof"

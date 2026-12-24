@@ -1,0 +1,11 @@
+{
+  "name": "tla-ts-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "tla": "0.0.24"
+  }
+}
