@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MKDOCS = (ROOT / "mkdocs.yml").read_text()
+MKDOCS = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
 
 
 def setting(name):
@@ -64,7 +64,7 @@ def rewrite_link(target, page_dir, book_paths):
 def prepare(page, book_paths):
     source = source_path(page)
     page_dir = posixpath.dirname(source)
-    lines = (ROOT / source).read_text().splitlines()
+    lines = (ROOT / source).read_text(encoding="utf-8").splitlines()
     out, in_code, has_id = [], False, False
     for line in lines:
         if FENCE.match(line):
@@ -90,7 +90,7 @@ def main():
         source, text = prepare(page, book_paths)
         target = out_dir / source
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text)
+        target.write_text(text, encoding="utf-8")
         print(source)
 
 
