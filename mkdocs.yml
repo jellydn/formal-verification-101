@@ -20,6 +20,7 @@ nav:
   - Home: index.md
   - "101 in 5 minutes": notes/101.md
   - "Start here: Top 10": notes/top-10.md
+  - "Read offline (EPUB, PDF)": notes/download.md
   - Basics: notes/00-basics.md
   - Comparison: notes/comparison.md
   - Tools:
@@ -38,5 +39,6 @@ nav:
       - 2026-12-19 TLA-ts: log/2026-12-19-tla-ts.md
       - 2026-12-22 PDD Kit: log/2026-12-22-pdd-kit.md
       - 2026-12-24 Repo set up: log/2026-12-24-repo-setup.md
+      - 2026-12-24 EPUB and PDF: log/2026-12-24-book-export.md
   - Resources: notes/resources.md
   - Note template: notes/_template.md

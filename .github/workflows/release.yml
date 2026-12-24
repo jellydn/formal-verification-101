@@ -1,0 +1,44 @@
+name: release
+
+# Push a v* tag to release: changelogithub writes the release notes from the
+# conventional commits, then the job attaches the book files.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  book:
+    uses: ./.github/workflows/book.yml
+
+  release:
+    needs: book
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npx changelogithub@15.0.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: book
+          path: dist
+      - name: Attach the book
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd dist
+          sha256sum formal-verification-101.epub formal-verification-101.pdf > SHA256SUMS.txt
+          gh release upload "$TAG" formal-verification-101.epub formal-verification-101.pdf SHA256SUMS.txt --clobber
