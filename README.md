@@ -1,3 +1,68 @@
 # Formal Verification 101
 
-Learning in public: notes on formal verification tools.
+Learning in public: what I learned from each formal verification tool I tried on my own projects.
+
+Each note says what the tool is, how I used it, what failed, the trade-offs, when to use it, and the alternatives. The notes use real results from real code. Small examples in [`examples/`](examples) run in CI.
+
+## Start here
+
+1. [Basics: spec, model checking, theorem proving](notes/00-basics.md)
+2. [Comparison table](notes/comparison.md)
+3. [Resources](notes/resources.md)
+
+## Tool index
+
+| Tool | Kind | Language | Status | Example |
+| --- | --- | --- | --- | --- |
+| [proptest](notes/proptest.md) | property tests | Rust | tried, found 3 bugs | [examples/proptest](examples/proptest) |
+| [TLA-ts](notes/tla-ts.md) | model checking | TypeScript | tried, found 3 bugs | [examples/tla-ts](examples/tla-ts) |
+| [Kani](notes/kani.md) | bounded model checking | Rust | tried, no run finished | none |
+| [Anneal](notes/anneal.md) | proof (Lean 4) | Rust | tried, 4 claims proved | see Lean example |
+| [Lean 4](notes/lean.md) | proof assistant | Lean | tried | [examples/lean](examples/lean) |
+| [Verus](notes/verus.md) | proof (Z3) | Rust | tried, 6 functions proved | none yet |
+| [LemmaScript](notes/lemmascript.md) | proof (Lean) | TypeScript | tried, draft | none |
+| [Pulse / palcs](notes/pulse.md) | proof (F\*) | C# | feasibility check | none |
+| [PDD Kit](notes/pdd-kit.md) | agent workflow | many | tried | none |
+
+## Progress log
+
+Dated entries are in [`log/`](log).
+
+| Date | Entry |
+| --- | --- |
+| 2026-12-10 | [Quality gates and the Anneal trial](log/2026-12-10-quality-gates-and-anneal.md) |
+| 2026-12-11 | [proptest and Kani on a log analyzer](log/2026-12-11-proptest-and-kani.md) |
+| 2026-12-19 | [TLA-ts on an agent orchestrator](log/2026-12-19-tla-ts.md) |
+| 2026-12-22 | [PDD Kit: Verus, LemmaScript, Pulse](log/2026-12-22-pdd-kit.md) |
+| 2026-12-24 | [Repo set up](log/2026-12-24-repo-setup.md) |
+
+## Run the examples
+
+```sh
+# TLA-ts (Node.js 20 or later)
+cd examples/tla-ts && npm ci && npm run check
+
+# proptest (Rust stable)
+cd examples/proptest && cargo test && ! cargo test --features bug
+
+# Lean 4 (elan)
+cd examples/lean && lake build
+```
+
+CI runs the same commands on each push and pull request. See [`.github/workflows/examples.yml`](.github/workflows/examples.yml).
+
+## Add a note
+
+1. Copy [`notes/_template.md`](notes/_template.md) to `notes/<tool>.md`.
+2. Add a row to the tool index and the [comparison table](notes/comparison.md).
+3. Add a dated file in `log/`.
+
+## Rules for this repo
+
+- Only technical lessons. No secrets, no private project names, no business details.
+- Every example must show that its check can fail, not only that it passes.
+- Write in ASD-STE100 Simplified Technical English.
+
+## Back up
+
+Everything is plain Markdown and source code in Git. `git clone` is a full backup.
