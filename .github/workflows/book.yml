@@ -1,0 +1,45 @@
+name: book
+
+# Builds the EPUB, the PDF and the OPDS catalog. pages.yml calls it on each
+# pull request and push to main; release.yml calls it for a v* tag.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # git describe needs the tags for the book version
+          persist-credentials: false
+      - uses: pandoc/actions/setup@v1
+        with:
+          version: "3.15"
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: v0.15.1
+      # Pin EPUBCheck to a release and check its hash.
+      - name: Install EPUBCheck
+        env:
+          EPUBCHECK_URL: https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip
+          EPUBCHECK_SHA256: 33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c
+        run: |
+          curl -sSfL "$EPUBCHECK_URL" -o epubcheck.zip
+          echo "$EPUBCHECK_SHA256  epubcheck.zip" | sha256sum -c -
+          unzip -q epubcheck.zip -d "$RUNNER_TEMP"
+          rm epubcheck.zip
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" > "$RUNNER_TEMP/bin/epubcheck"
+          chmod +x "$RUNNER_TEMP/bin/epubcheck"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Build the book
+        run: ./scripts/build-book.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: book
+          path: dist/
+          if-no-files-found: error

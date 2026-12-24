@@ -14,7 +14,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  book:
+    uses: ./.github/workflows/book.yml
+
   build:
+    needs: book
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +33,15 @@ jobs:
       - run: ./scripts/build-docs.sh
         env:
           NO_MKDOCS_2_WARNING: "1"
+      # Serve the book and the OPDS catalog from the site (see notes/download.md).
+      - uses: actions/download-artifact@v4
+        with:
+          name: book
+          path: book
+      - run: |
+          mkdir -p site/book
+          mv book/opds.xml site/opds.xml
+          mv book/*.epub book/*.pdf site/book/
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
