@@ -5,7 +5,7 @@
 - Built one EPUB (for a Kindle and a Xteink X4) and one PDF from the same Markdown files as the site, in the site nav order. The tools are pandoc 3.15 and Typst 0.15.1. EPUBCheck 5.4.0 checks the EPUB.
 - Compared other ways to export: mkdocs-exporter (PDF only, needs Chromium), mkdocs-with-pdf (no release since 2021), and Calibre (a large install). Pandoc does not depend on MkDocs, so it still works if the site moves away from Material for MkDocs.
 - Made the book fit a 480x800 screen: code blocks wrap, tables with more than 3 columns become lists, and each external link shows its site name, such as "(youtube.com)". README badges stay out of the book, because they are remote SVG images.
-- CI builds the book on each pull request. A `v*` tag makes a GitHub release with the EPUB, the PDF, and `SHA256SUMS.txt`. The site serves the book and an OPDS catalog for readers that download over Wi-Fi.
+- CI builds the book on each pull request. A `v*` tag makes a GitHub release with the EPUB, the PDF, and `SHA256SUMS.txt`. The site serves the files of the latest release and an OPDS catalog for readers that download over Wi-Fi. The site files and the release files are the same, so `SHA256SUMS.txt` checks both.
 
 ## Test results
 

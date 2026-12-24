@@ -1,7 +1,7 @@
 name: book
 
 # Builds the EPUB, the PDF and the OPDS catalog. pages.yml calls it on each
-# pull request and push to main; release.yml calls it for a v* tag.
+# pull request; release.yml calls it for a v* tag.
 on:
   workflow_call:
 
