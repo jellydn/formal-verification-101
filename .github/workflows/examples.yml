@@ -34,6 +34,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Tests pass on the fixed code
         run: cargo test
+      # Build first, so a compile error cannot pass as "the tests failed".
+      - name: Buggy code compiles
+        run: cargo test --features bug --no-run
       - name: Tests fail on the buggy code
         run: |
           if cargo test --features bug; then
@@ -57,7 +60,10 @@ jobs:
       - name: Proofs fail on the buggy rule
         run: |
           sed -i 's/| .balanced => careful || balanced/| .balanced => balanced/' LevelProof/Basic.lean
-          if lake build; then
+          git diff --quiet LevelProof/Basic.lean && { echo "The mutation did not apply." >&2; exit 1; }
+          # Expect a failed proof, not a parse or type error.
+          if lake build > build.log 2>&1 || ! grep -q "unsolved goals" build.log; then
+            cat build.log
             echo "The theorems did not catch the bug." >&2
             exit 1
           fi
