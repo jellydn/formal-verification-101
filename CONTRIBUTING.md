@@ -45,7 +45,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The `release` workflow then writes the release notes with [changelogithub](https://github.com/antfu/changelogithub) and attaches the EPUB, the PDF, and `SHA256SUMS.txt`. The site serves the book from `main` at each push.
+The `release` workflow then writes the release notes with [changelogithub](https://github.com/antfu/changelogithub) and attaches the EPUB, the PDF, `SHA256SUMS.txt`, and the OPDS catalog. The site then serves these release files, so the book on the site changes only at a release.
 
 ## License
 

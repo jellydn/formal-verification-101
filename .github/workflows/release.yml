@@ -1,7 +1,8 @@
 name: release
 
 # Push a v* tag to release: changelogithub writes the release notes from the
-# conventional commits, then the job attaches the book files.
+# conventional commits, then the job attaches the book files. When this
+# workflow ends, pages.yml copies the files to the site.
 on:
   push:
     tags:
@@ -41,4 +42,4 @@ jobs:
         run: |
           cd dist
           sha256sum formal-verification-101.epub formal-verification-101.pdf > SHA256SUMS.txt
-          gh release upload "$TAG" formal-verification-101.epub formal-verification-101.pdf SHA256SUMS.txt --clobber
+          gh release upload "$TAG" formal-verification-101.epub formal-verification-101.pdf SHA256SUMS.txt opds.xml --clobber

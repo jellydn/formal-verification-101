@@ -6,12 +6,10 @@ The book has every page of this site except the note template. Links between not
 
 ## Download
 
-| Version | EPUB | PDF |
-| --- | --- | --- |
-| Latest release | [formal-verification-101.epub](https://github.com/jellydn/formal-verification-101/releases/latest/download/formal-verification-101.epub) | [formal-verification-101.pdf](https://github.com/jellydn/formal-verification-101/releases/latest/download/formal-verification-101.pdf) |
-| Current site (`main`) | [formal-verification-101.epub](https://jellydn.github.io/formal-verification-101/book/formal-verification-101.epub) | [formal-verification-101.pdf](https://jellydn.github.io/formal-verification-101/book/formal-verification-101.pdf) |
+- EPUB: [formal-verification-101.epub](https://jellydn.github.io/formal-verification-101/book/formal-verification-101.epub)
+- PDF: [formal-verification-101.pdf](https://jellydn.github.io/formal-verification-101/book/formal-verification-101.pdf)
 
-Each [release](https://github.com/jellydn/formal-verification-101/releases) also has a `SHA256SUMS.txt` file to check the downloads.
+These are the files of the [latest release](https://github.com/jellydn/formal-verification-101/releases/latest). Use its `SHA256SUMS.txt` file to check the downloads.
 
 ## Kindle
 
