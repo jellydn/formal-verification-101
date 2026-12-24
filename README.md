@@ -1,8 +1,15 @@
 # Formal Verification 101
 
+[![examples](https://github.com/jellydn/formal-verification-101/actions/workflows/examples.yml/badge.svg)](https://github.com/jellydn/formal-verification-101/actions/workflows/examples.yml)
+[![pages](https://github.com/jellydn/formal-verification-101/actions/workflows/pages.yml/badge.svg)](https://github.com/jellydn/formal-verification-101/actions/workflows/pages.yml)
+[![GitHub release](https://img.shields.io/github/v/release/jellydn/formal-verification-101)](https://github.com/jellydn/formal-verification-101/releases/latest)
+[![GitHub stars](https://img.shields.io/github/stars/jellydn/formal-verification-101)](https://github.com/jellydn/formal-verification-101/stargazers)
+[![GitHub license](https://img.shields.io/github/license/jellydn/formal-verification-101)](https://github.com/jellydn/formal-verification-101/blob/main/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/jellydn/formal-verification-101/blob/main/CONTRIBUTING.md)
+
 Learning in public: what I learned from each formal verification tool I tried on my own projects.
 
-**New to formal verification? Read the [5-minute 101](notes/101.md), then the [Top 10 articles and videos](notes/top-10.md).**
+**New to formal verification? Read the [5-minute 101](notes/101.md), then the [Top 10 articles and videos](notes/top-10.md).** To read on a Kindle or an e-reader, [download the EPUB or PDF](notes/download.md).
 
 Each note says what the tool is, how I used it, what failed, the trade-offs, when to use it, and the alternatives. The notes use real results from real code. Small examples in [`examples/`](https://github.com/jellydn/formal-verification-101/tree/main/examples) run in CI.
 
@@ -10,9 +17,10 @@ Each note says what the tool is, how I used it, what failed, the trade-offs, whe
 
 1. [Formal verification in 5 minutes](notes/101.md)
 2. [Top 10: articles and videos for newcomers](notes/top-10.md)
-3. [Basics: spec, model checking, theorem proving](notes/00-basics.md)
-4. [Comparison table](notes/comparison.md)
-5. [Resources](notes/resources.md)
+3. [Read offline: EPUB and PDF](notes/download.md)
+4. [Basics: spec, model checking, theorem proving](notes/00-basics.md)
+5. [Comparison table](notes/comparison.md)
+6. [Resources](notes/resources.md)
 
 ## Tool index
 
@@ -39,6 +47,7 @@ Dated entries are in the `log/` folder.
 | 2026-12-19 | [TLA-ts on an agent orchestrator](log/2026-12-19-tla-ts.md) |
 | 2026-12-22 | [PDD Kit: Verus, LemmaScript, Pulse](log/2026-12-22-pdd-kit.md) |
 | 2026-12-24 | [Repo set up](log/2026-12-24-repo-setup.md) |
+| 2026-12-24 | [The notes as an EPUB and a PDF](log/2026-12-24-book-export.md) |
 
 ## Run the examples
 
@@ -71,7 +80,7 @@ CI runs these checks on each pull request and on each push to `main`. It also ch
 
 ## Back up
 
-Everything is plain Markdown and source code in Git. `git clone` is a full backup.
+Everything is plain Markdown and source code in Git. `git clone` is a full backup. Each [release](https://github.com/jellydn/formal-verification-101/releases) also has the notes as one EPUB and one PDF.
 
 ## Website
 
@@ -82,3 +91,27 @@ pip install -r requirements-docs.txt
 ./scripts/build-docs.sh     # strict build; writes site/
 mkdocs serve                # preview; run the script again after you edit a note
 ```
+
+## Author
+
+👤 **Dung Duc Huynh (Kaka) <dung@productsway.com>**
+
+- Website: https://productsway.com/
+- GitHub: [@jellydn](https://github.com/jellydn)
+
+## 🤝 Contributing
+
+Contributions, issues and feature requests are welcome. See the [issues page](https://github.com/jellydn/formal-verification-101/issues) and the [contributing guide](https://github.com/jellydn/formal-verification-101/blob/main/CONTRIBUTING.md).
+
+## Show your support
+
+Give a ⭐️ if this project helped you!
+
+## 📝 License
+
+Copyright © 2026 [Dung Duc Huynh (Kaka)](https://github.com/jellydn).
+This project is [MIT](https://github.com/jellydn/formal-verification-101/blob/main/LICENSE) licensed.
+
+[![kofi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/dunghd)
+[![paypal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/dunghd)
+[![buymeacoffee](https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/dunghd)
