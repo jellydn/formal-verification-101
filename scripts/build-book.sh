@@ -54,7 +54,7 @@ fi
 # OPDS 1.2 catalog for readers that browse a library over Wi-Fi (CrossPoint,
 # CrossInk, KOReader). The site serves it next to the book files, because
 # CrossPoint stops on a redirect, such as a GitHub release download.
-SITE_URL=https://jellydn.github.io/formal-verification-101
+SITE_URL="$(sed -n 's#^site_url: *\(.*\)/$#\1#p' mkdocs.yml)"
 UPDATED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 cat > "$OUT/opds.xml" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
