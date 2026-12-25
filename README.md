@@ -17,10 +17,11 @@ Each note says what the tool is, how I used it, what failed, the trade-offs, whe
 
 1. [Formal verification in 5 minutes](notes/101.md)
 2. [Top 10: articles and videos for newcomers](notes/top-10.md)
-3. [Read offline: EPUB and PDF](notes/download.md)
-4. [Basics: spec, model checking, theorem proving](notes/00-basics.md)
-5. [Comparison table](notes/comparison.md)
-6. [Resources](notes/resources.md)
+3. [Top 10 tools by language](notes/top-10-tools.md)
+4. [Read offline: EPUB and PDF](notes/download.md)
+5. [Basics: spec, model checking, theorem proving](notes/00-basics.md)
+6. [Comparison table](notes/comparison.md)
+7. [Resources](notes/resources.md)
 
 ## Tool index
 
