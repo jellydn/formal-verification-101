@@ -43,6 +43,7 @@ common=(
     --output "$OLDPWD/$OUT/$NAME.epub"
   pandoc "${common[@]}" "${pages[@]}" \
     --pdf-engine typst --toc --toc-depth 1 \
+    --include-in-header "$OLDPWD/scripts/book/pdf.typ" \
     --variable papersize=a5 --variable margin.x=1.6cm --variable margin.y=1.8cm \
     --variable fontsize=10pt \
     --output "$OLDPWD/$OUT/$NAME.pdf"
