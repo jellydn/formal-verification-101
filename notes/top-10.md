@@ -68,5 +68,6 @@ Why proofs get cheaper when AI writes them, and why AI code needs them. Read it 
 ## Next steps
 
 1. Read the [basics note](00-basics.md) and the [comparison table](comparison.md).
-2. Run the [examples](https://github.com/jellydn/formal-verification-101/tree/main/examples) in this repo.
-3. For more talks and tools, see [Resources](resources.md).
+2. Pick a tool for your language in [Top 10 tools by language](top-10-tools.md).
+3. Run the [examples](https://github.com/jellydn/formal-verification-101/tree/main/examples) in this repo.
+4. For more talks and tools, see [Resources](resources.md).
