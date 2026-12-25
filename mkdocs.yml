@@ -7,6 +7,9 @@ edit_uri: edit/main/
 # scripts/build-docs.sh copies them into docs_dir before the build.
 docs_dir: .docs
 strict: true
+# Strict mode then also fails on a link to a heading that does not exist.
+validation:
+  anchors: warn
 theme:
   name: material
   features:
