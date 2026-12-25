@@ -8,18 +8,18 @@ New to these words? Read [Formal verification in 5 minutes](101.md) and the [bas
 
 ## The list
 
-| # | Tool | Checks | Method | Last release |
-| --- | --- | --- | --- | --- |
-| 1 | [Kani](#1-kani) | Rust | bounded model checking | 0.69.0, 2026-12-22 |
-| 2 | [Verus](#2-verus) | Rust | auto-active proof (SMT) | 0.2026.12.20, 2026-12-21 |
-| 3 | [CBMC](#3-cbmc) | C, some C++, Java (JBMC) | bounded model checking | 6.11.0, 2026-08-21 |
-| 4 | [Frama-C](#4-frama-c) | C | static analysis and deductive proof | 34.0, 2026-12-14 |
-| 5 | [fast-check](#5-fast-check) | TypeScript, JavaScript | property tests | 5.0.1, 2026-12-17 |
-| 6 | [Hypothesis](#6-hypothesis) | Python | property tests | 6.179.0, 2026-12-25 |
-| 7 | [TLA+ (TLC, Apalache)](#7-tla-tlc-and-apalache) | designs, any language | model checking | TLC 1.8.0 rolling, 2026-12-24 |
-| 8 | [Dafny](#8-dafny) | Dafny, compiled to other languages | auto-active proof (SMT) | 4.11.0, 2025-08-25 |
-| 9 | [Lean 4](#9-lean-4) | Lean, and other languages through bridges | interactive proof | 4.37.1, 2026-12-17 |
-| 10 | [F\*](#10-f) | F\*, extracted to C, OCaml, F\# | proof with dependent types and SMT | 2026.12.20, 2026-12-20 |
+| # | Tool | Checks | Method |
+| --- | --- | --- | --- |
+| 1 | [Kani](#1-kani) | Rust | bounded model checking |
+| 2 | [Verus](#2-verus) | Rust | auto-active proof (SMT) |
+| 3 | [CBMC](#3-cbmc) | C, some C++, Java (JBMC) | bounded model checking |
+| 4 | [Frama-C](#4-frama-c) | C | static analysis and deductive proof |
+| 5 | [fast-check](#5-fast-check) | TypeScript, JavaScript | property tests |
+| 6 | [Hypothesis](#6-hypothesis) | Python | property tests |
+| 7 | [TLA+ (TLC, Apalache)](#7-tla-tlc-and-apalache) | designs, any language | model checking |
+| 8 | [Dafny](#8-dafny) | Dafny, compiled to other languages | auto-active proof (SMT) |
+| 9 | [Lean 4](#9-lean-4) | Lean, and other languages through bridges | interactive proof |
+| 10 | [F\*](#10-f) | F\*, extracted to C, OCaml, F\# | proof with dependent types and SMT |
 
 ## How I picked them
 
